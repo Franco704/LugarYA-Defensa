@@ -9,9 +9,12 @@ export const NIVELES = [
 
 export const TEMAS = {
   proyecto: 'El proyecto', mercado: 'Mercado y demanda', ingresos: 'Precio e ingresos', costos: 'Costos', tecnica: 'Sensor y equipo',
-  inversiones: 'Inversiones', impuestos: 'Impuestos', flujo: 'Flujo de fondos', van: 'VAN', tir: 'TIR', bc: 'Beneficio/costo',
+  inversiones: 'Inversiones', amortizaciones: 'Amortizaciones', impuestos: 'Impuestos', flujo: 'Flujo de fondos', td: 'Tasa de descuento', van: 'VAN', tir: 'TIR', bc: 'Beneficio/costo',
   recupero: 'Recupero', equilibrio: 'Punto de equilibrio', sensibilidad: 'Sensibilidad', tamano: 'Tamaño', presentacion: 'La presentación',
 };
+
+// Temas que el profesor anticipó que puede preguntar (VAN, TIR, Td, amortizaciones e inversiones)
+export const TEMAS_PROFESOR = ['van', 'tir', 'td', 'amortizaciones', 'inversiones'];
 
 export const PREGUNTAS = [
   // ---------------- Nivel 1 ----------------
@@ -27,7 +30,7 @@ export const PREGUNTAS = [
   { id: 'b-tir', nivel: 1, tema: 'tir', p: '¿Qué es la TIR y cuánto da?',
     r: 'Es la tasa de descuento que hace que el VAN sea cero: la rentabilidad propia del proyecto sobre los fondos que quedan invertidos. Da **61,6 %**, mucho mayor que la Td del 20 %, así que **se acepta**, igual que con el VAN.',
     refs: ['FF!B89', 'p71', 'd14', 'cp242'] },
-  { id: 'b-td', nivel: 1, tema: 'van', p: '¿Qué tasa de descuento usaron y por qué?',
+  { id: 'b-td', nivel: 1, tema: 'td', p: '¿Qué tasa de descuento usaron y por qué?',
     r: 'El **20 % anual**, fijado por la cátedra para este trabajo (la guía dice que la tasa se aporta en cada convocatoria). Representa el costo de oportunidad de los socios: lo que ganarían en otra inversión de riesgo parecido. Como el flujo está en pesos constantes, es una tasa real, sin inflación.',
     refs: ['FF!B31', 'p70'] },
   { id: 'b-acepta', nivel: 1, tema: 'proyecto', p: '¿El proyecto se acepta? ¿Con qué criterios?',
@@ -66,7 +69,7 @@ export const PREGUNTAS = [
   { id: 'b-ct', nivel: 1, tema: 'inversiones', p: '¿Qué es el capital de trabajo y cuánto es?',
     r: 'Es la plata que hay que tener para pagar los costos mientras entran los cobros. Se tomó **6 meses de costos del año 1**: $96,9 M en el año 0, más incrementos chicos en los años 1 a 4. Al final se recupera el 25 % ($31,2 M), según el criterio de la planilla de la cátedra.',
     refs: ['FF!B79', 'FF!G80', 'p62'] },
-  { id: 'b-amort', nivel: 1, tema: 'flujo', p: '¿Por qué las amortizaciones se restan y después se vuelven a sumar en el flujo?',
+  { id: 'b-amort', nivel: 1, tema: 'amortizaciones', p: '¿Por qué las amortizaciones se restan y después se vuelven a sumar en el flujo?',
     r: 'Se restan para calcular el **Impuesto a las Ganancias**, porque son un gasto deducible (bajan el impuesto). Pero no son una salida de dinero: el dinero salió cuando se compró el activo, que ya está como inversión. Por eso, después de impuestos, se vuelven a sumar.',
     refs: ['FF!C58', 'FF!C69', 'p67'] },
   { id: 'b-vr', nivel: 1, tema: 'flujo', p: '¿Qué es el valor residual y cuánto vale?',
@@ -155,7 +158,7 @@ export const PREGUNTAS = [
   { id: 'm-sensor-costo', nivel: 2, tema: 'tecnica', p: '¿Cuánto cuesta un sensor instalado y de dónde sale?',
     r: 'USD 135 × $1.595 (dólar oficial BNA del 20/11/2026) × **1,1204** de factor importado (flete aéreo y seguro 7,57 %; tasa de estadística 3 %, derecho 0 % y despacho 1,16 %) = **$241.261**. Más el gateway repartido en 60 plazas ($5.261) y 20 minutos de técnico ($3.904): **$250.426 por plaza**.',
     refs: ['Sensores!C14', 'Sensores!B7', 'Sensores!H26'] },
-  { id: 'm-amort-sens', nivel: 2, tema: 'flujo', p: '¿Cómo se amortizan los sensores y cuánto valen al final?',
+  { id: 'm-amort-sens', nivel: 2, tema: 'amortizaciones', p: '¿Cómo se amortizan los sensores y cuánto valen al final?',
     r: '**Lineal en 5 años**, desde el año siguiente a la compra. Los del año 0 quedan totalmente amortizados en el año 5; los de los años 1 a 4 todavía tienen 1 a 4 años de vida, así que conservan valor de libro: 33,1 + 78,1 + 99,2 + 120,2 = 330,6 M de los $339,0 M del valor residual total.',
     refs: ['Amortizaciones!E10', 'Amortizaciones!J11', 'Amortizaciones!J14', 'Amortizaciones!J20'] },
   { id: 'm-diferida', nivel: 2, tema: 'inversiones', p: '¿Qué incluye la inversión diferida de $146,5 M?',
@@ -223,10 +226,10 @@ export const PREGUNTAS = [
   { id: 'd-inversion-fija', nivel: 3, tema: 'sensibilidad', p: 'La sensibilidad no varía las inversiones. ¿No es una debilidad, con sensores importados?',
     r: 'Sí, es un límite: el costo de los sensores depende del **dólar** ($1.595) y del flete. La planilla lo aclara: las inversiones no se modifican. Una aproximación es el escenario del **sensor ultrasónico** (más barato): el VAN sube a $1.141,2 M, lo que muestra que el VAN es sensible al costo del kit. Como mejora, se podría agregar un factor de inversión igual a los de ingresos y costos.',
     refs: ['Sensibilidad!A2', 'Sensibilidad!E43', 'Sensores!B4'] },
-  { id: 'd-td-70', nivel: 3, tema: 'tir', p: 'Si la cátedra hubiera fijado una Td del 70 %, ¿qué decidirían?',
+  { id: 'd-td-70', nivel: 3, tema: 'td', p: 'Si la cátedra hubiera fijado una Td del 70 %, ¿qué decidirían?',
     r: '**Rechazarlo**: la TIR (61,6 %) sería menor que la Td, y el VAN daría negativo (la curva ya está en $17,2 M con 60 % y corta el cero en 61,6 %). Los dos criterios coinciden porque el proyecto está bien conformado.',
     refs: ['FF!B89', 'VAN vs Td!B18', 'Sensibilidad!C60'] },
-  { id: 'd-real', nivel: 3, tema: 'van', p: '¿Por qué una tasa real? ¿Qué pasaría si usaran una nominal?',
+  { id: 'd-real', nivel: 3, tema: 'td', p: '¿Por qué una tasa real? ¿Qué pasaría si usaran una nominal?',
     r: 'Porque el flujo está en **pesos constantes**: los precios no suben. La tasa tiene que estar en la misma unidad. Si se descontaran flujos sin inflación con una tasa nominal (que incluye inflación), se estaría castigando dos veces y el VAN quedaría subestimado. Lo coherente es: pesos constantes con tasa real, o pesos corrientes con tasa nominal.',
     refs: ['FF!B31', 'Enunciado!A2', 'p70'] },
   { id: 'd-autofinancia', nivel: 3, tema: 'flujo', p: 'Los kits de los años 1 a 4 cuestan más de $690 M. ¿Quién los paga?',
@@ -268,7 +271,7 @@ export const PREGUNTAS = [
   { id: 'd-tamano-tir', nivel: 3, tema: 'tamano', p: 'Para elegir el tamaño, ¿por qué no compararon por TIR?',
     r: 'Porque la TIR **no sirve para elegir entre alternativas excluyentes**: puede llevar a elegir la de mayor porcentaje pero menor riqueza. Se compara por **VAN**, junto con las restricciones reales (porción de mercado alcanzable y aportes). La ampliada tiene mayor VAN y TIR, pero exige el 49,5 % del mercado, y por eso se eligió la base.',
     refs: ['Sensibilidad!E68', 'Sensibilidad!F68', 'cp243', 'p41'] },
-  { id: 'd-año4', nivel: 3, tema: 'flujo', p: 'Los sensores del año 4 recién empiezan a trabajar. ¿Cómo quedan reflejados si el horizonte termina en el año 5?',
+  { id: 'd-año4', nivel: 3, tema: 'amortizaciones', p: 'Los sensores del año 4 recién empiezan a trabajar. ¿Cómo quedan reflejados si el horizonte termina en el año 5?',
     r: 'Con el **valor residual**: en el año 5 se les computó un solo año de amortización (30,1 M) y conservan $120,2 M de valor de libro, que se suma como entrada en el año 5. Así el proyecto no se «come» toda la inversión del año 4 sin reconocer que esos sensores siguen sirviendo.',
     refs: ['Amortizaciones!I14', 'Amortizaciones!J14', 'FF!G77'] },
   { id: 'd-dolar', nivel: 3, tema: 'inversiones', p: '¿Qué pasa con el proyecto si sube el dólar?',
@@ -280,4 +283,23 @@ export const PREGUNTAS = [
   { id: 'd-tablets', nivel: 3, tema: 'inversiones', p: '¿Por qué hay inversiones en tablets en los años 3 y 4 si no hay tantas playas nuevas?',
     r: 'Porque las tablets **duran 3 años** (vida útil de equipos informáticos, Decreto 1038/2000): las 13 del año 0 se reponen en el año 3 y las 11 del año 1 en el año 4, además de las de las playas nuevas. En el año 3 también se reponen las notebooks y el equipamiento varios.',
     refs: ['Inversiones!E19', 'Inversiones!F19', 'Inversiones!D6'] },
+  // ---------------- Lo que anticipó el profesor: Td, amortizaciones e inversiones ----------------
+  { id: 'b-amort-que', nivel: 1, tema: 'amortizaciones', p: '¿Qué es una amortización y cómo la calcularon?',
+    r: 'Es el **reparto del costo de un activo a lo largo de su vida útil**: el desgaste o la pérdida de valor de lo que se compró, cargado como costo de cada año. Se usó el **método lineal** (costo / vida útil), desde el año siguiente a la compra. Vidas útiles: **sensores 5 años**, tablets, notebooks y equipamiento **3 años** (Decreto 1038/2000), muebles **10 años** e intangibles (software y estudios) **5 años**. Es un costo contable, no una salida de dinero.',
+    refs: ['Amortizaciones!E20', 'Amortizaciones!A24', 'Inversiones!E5', 'p60'] },
+  { id: 'm-amort-a1', nivel: 2, tema: 'amortizaciones', p: '¿Cómo se llega a $72,9 M de amortizaciones en el año 1?',
+    r: 'Activos fijos **$43,6 M**: sensores del año 0 (195,3 / 5 = 39,1), tablets del año 0 (3,2 / 3 = 1,1), notebooks (9,4 / 3 = 3,1) y equipamiento, escritorios y sillas (0,3). Intangibles **$29,3 M**: inversión diferida 146,5 / 5. Total **72,9 M**. Después crecen cada año (hasta 210,7 M en el año 5) porque se suman los sensores de las playas nuevas.',
+    refs: ['Amortizaciones!E20', 'Amortizaciones!E10', 'Amortizaciones!E22', 'FF!C69'] },
+  { id: 'd-amort-año-siguiente', nivel: 3, tema: 'amortizaciones', p: '¿Por qué la amortización empieza el año siguiente a la compra?',
+    r: 'Porque la inversión del año n se hace **al final de ese año** (el año 0 es el momento inicial) y el activo empieza a usarse y a desgastarse en el año n + 1. Por ejemplo, los kits que se compran en el año 1 son para las playas que empiezan a pagar en el año 2: se amortizan desde el año 2. La fórmula de la hoja lo hace con la condición «año > año de compra y año ≤ año de compra + vida útil».',
+    refs: ['Amortizaciones!F11', 'Amortizaciones!A24', 'Inversiones!A21'] },
+  { id: 'b-inv-tipos', nivel: 1, tema: 'inversiones', p: '¿Cómo se plantean las inversiones del proyecto? ¿Qué tipos hay?',
+    r: 'Tres tipos, como pide la guía: **inversión fija** (tangibles: oficina, notebooks, muebles y los kits de sensores, gateway y tablet de cada playa), **inversión diferida** (intangibles: el desarrollo del software, estudios y constitución de la SAS) y **capital de trabajo** (6 meses de costos). No hay terreno ni edificio: la oficina se alquila. Todo se carga sin IVA porque es crédito fiscal. La fija y la diferida se amortizan; el capital de trabajo no, se recupera (25 %) al final.',
+    refs: ['Inversiones!D12', 'Inversiones!D30', 'FF!B79', 'p60', 'p63'] },
+  { id: 'm-inv-años', nivel: 2, tema: 'inversiones', p: '¿Cómo se distribuyen las inversiones en los 5 años?',
+    r: 'Año 0: **$453,5 M** (oficina, 13 kits, inversión diferida y capital de trabajo inicial). Años 1 a 4: **174,8 / 206,6 / 184,4 / 161,6 M**, sobre todo los kits de las playas que se suman el año siguiente, más el capital de trabajo incremental, la reposición de notebooks (año 3) y de tablets (años 3 y 4). Año 5: **0**. Total: **$1.180,9 M**. Solo la del año 0 la ponen los socios; las demás se pagan con los fondos de la operación.',
+    refs: ['FF!B72', 'FF!C72', 'Sensibilidad!D67', 'Fuentes y usos!B10', 'p63'] },
+  { id: 'm-td-factor', nivel: 2, tema: 'td', p: '¿Qué es el factor de descuento y cómo se usa con la Td del 20 %?',
+    r: 'Es **F = 1 / (1 + Td)ⁿ**: lo que vale hoy un peso que llega en el año n. Al 20 %: año 1 = 0,833; año 2 = 0,694; año 3 = 0,579; año 4 = 0,482; año 5 = 0,402. Cada flujo se multiplica por su factor y la suma es el VAN. Por ejemplo, los $1.528,4 M del año 5 valen hoy 1.528,4 × 0,402 = $614,2 M.',
+    refs: ['B-C!C17', 'B-C!G17', 'FF!G83', 'p70'] },
 ];

@@ -6,7 +6,7 @@ import { almacen } from '../nucleo/almacen.js';
 import { icono } from '../ui/iconos.js';
 import { refs, texto } from '../ui/referencias.js';
 import { parquimetro } from '../ui/parquimetro.js';
-import { PREGUNTAS, NIVELES, TEMAS } from '../defensa/preguntas.js';
+import { PREGUNTAS, NIVELES, TEMAS, TEMAS_PROFESOR } from '../defensa/preguntas.js';
 import { calificaciones, calificar, borrarCalificaciones } from '../defensa/progreso.js';
 
 const NOTA = { bien: ['La sabía', 'bien'], medio: ['A medias', 'medio'], mal: ['No la sabía', 'mal'] };
@@ -33,6 +33,7 @@ export function vistaDefensa(main, [temaInicial]) {
     <label class="campo"><span>Tema</span>
       <select name="tema">
         <option value="todos">Todos los temas</option>
+        <option value="profesor" ${pref.tema === 'profesor' ? 'selected' : ''}>Lo que anticipó el profesor: VAN, TIR, Td, amortizaciones e inversiones (${PREGUNTAS.filter((q) => TEMAS_PROFESOR.includes(q.tema)).length})</option>
         ${Object.entries(TEMAS).map(([k, v]) => `<option value="${k}" ${pref.tema === k ? 'selected' : ''}>${esc(v)} (${PREGUNTAS.filter((q) => q.tema === k).length})</option>`).join('')}
       </select>
     </label>
@@ -56,7 +57,7 @@ export function vistaDefensa(main, [temaInicial]) {
     const p = { nivel: form.nivel.value, tema: form.tema.value, cantidad: form.cantidad.value, falladas: form.falladas.checked };
     almacen.guardar(PREFERENCIAS, p);
     const cal = calificaciones();
-    let lista = PREGUNTAS.filter((q) => (p.nivel === 'todos' || q.nivel === +p.nivel) && (p.tema === 'todos' || q.tema === p.tema) && (!p.falladas || (cal[q.id] && cal[q.id] !== 'bien')));
+    let lista = PREGUNTAS.filter((q) => (p.nivel === 'todos' || q.nivel === +p.nivel) && (p.tema === 'todos' || q.tema === p.tema || (p.tema === 'profesor' && TEMAS_PROFESOR.includes(q.tema))) && (!p.falladas || (cal[q.id] && cal[q.id] !== 'bien')));
     if (!lista.length) {
       $('#configError').textContent = 'No hay preguntas con esa combinación. Probá con «Mezclado» o con «Todos los temas».';
       return;
