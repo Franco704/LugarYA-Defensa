@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--barra) + var(--e-4)); }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 400 var(--t-0)/1.55 var(--f-ui);
+  font-variant-numeric: tabular-nums;
+}
+h1, h2, h3 { line-height: 1.15; margin: 0 0 var(--e-3); text-wrap: balance; }
+h1 { font: 700 var(--t-4)/1.05 var(--f-cifra); letter-spacing: -.01em; }
+h2 { font: 700 var(--t-2)/1.1 var(--f-cifra); }
+h3 { font: 600 var(--t-1)/1.2 var(--f-ui); }
+p, ul, ol { margin: 0 0 var(--e-4); }
+p, li { max-width: var(--medida); }
+a { color: var(--azul); text-underline-offset: .18em; }
+strong { font-weight: 650; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.saltar { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--superficie); padding: var(--e-2) var(--e-3); }
+.saltar:focus { left: 8px; }
+.cifra { font-family: var(--f-cifra); font-weight: 600; }
+.tenue { color: var(--tenue); }
+
+/* Botones: el primario es el azul de LugarYa; el secundario, contorno. Mínimo 44 px de alto para el dedo. */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: 44px; padding: 0 var(--e-4); border-radius: var(--r-2);
+  border: 1.5px solid var(--azul); background: var(--azul); color: var(--sobre-azul);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.boton:hover { filter: brightness(1.08); }
+.boton.secundario { background: transparent; color: var(--azul); }
+.boton.fantasma { background: transparent; border-color: var(--linea); color: var(--tinta); }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.boton-icono {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border: 0; border-radius: var(--r-2); background: transparent; color: inherit; cursor: pointer;
+}
+.boton-icono:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.boton-icono svg, .boton svg { width: 20px; height: 20px; }
+
+/* Selector segmentado (nivel, soporte, cantidad) */
+.segmentos { display: flex; flex-wrap: wrap; gap: var(--e-2); border: 0; padding: 0; margin: 0 0 var(--e-4); }
+.segmentos legend { font-weight: 600; margin-bottom: var(--e-2); padding: 0; }
+.segmentos label { position: relative; }
+.segmentos input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segmentos span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e-4);
+  border: 1.5px solid var(--linea); border-radius: var(--r-2); background: var(--superficie); cursor: pointer;
+}
+.segmentos input:checked + span { border-color: var(--azul); background: var(--azul-suave); font-weight: 600; }
+.segmentos input:focus-visible + span { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* Referencias a los archivos: la misma pieza en todo el sitio (consistencia) */
+.refs { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: var(--e-3) 0 0; padding: 0; list-style: none; }
+.ref {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 10px;
+  border-radius: 999px; border: 1px solid var(--linea); background: var(--superficie);
+  color: var(--tinta-2); font-size: var(--t--1); text-decoration: none; line-height: 1.2;
+}
+a.ref:hover { border-color: var(--azul); color: var(--azul); }
+.ref svg { width: 15px; height: 15px; flex: none; }
+.ref b { font-weight: 600; }
+
+/* Aviso de discrepancia: amarillo de demarcación con texto, nunca solo color */
+.ojo {
+  border-left: 5px solid var(--pintura); background: var(--aviso-suave); color: var(--tinta);
+  padding: var(--e-3) var(--e-4); border-radius: 0 var(--r-2) var(--r-2) 0; margin: var(--e-4) 0;
+}
+.ojo > strong:first-child { display: block; margin-bottom: 2px; }
+.ojo p:last-child, .ojo ul:last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

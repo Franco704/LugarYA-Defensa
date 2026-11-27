@@ -1,0 +1,53 @@
+/* LugarYa Defensa: el piso de una playa de estacionamiento. Asfalto y pintura de demarcación (blanco y amarillo),
+   el azul de las diapositivas de LugarYa y los dos estados del sensor: libre (verde) y ocupado (rojo).
+   El color nunca va solo: libre/ocupado siempre llevan texto o ícono (Sommerville: no depender del color).
+   Barlow, una familia nacida de la señalética vial: condensada para cifras y títulos, normal para leer. */
+:root {
+  --fondo: #f3f5f8;
+  --superficie: #ffffff;
+  --superficie-2: #e7ebf1;
+  --tinta: #23262b;
+  --tinta-2: #3d434c;
+  --tenue: #5d6570;
+  --linea: #cfd5de;
+  --asfalto: #2a2e34;
+  --asfalto-tinta: #e9ecf0;
+  --pintura: #f2c230;
+  --pintura-tinta: #2a2e34;
+  --azul: #2e56a6;
+  --azul-suave: #dfe7f6;
+  --sobre-azul: #ffffff;
+  --libre: #1f7a52; --libre-suave: #ddf1e7;
+  --ocupado: #b9372f; --ocupado-suave: #f8e1df;
+  --aviso: #8a5a00; --aviso-suave: #fbefcc;
+
+  --f-ui: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-cifra: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+
+  /* Escala modular 1,25 (tercera mayor) sobre 17 px */
+  --t--2: .72rem; --t--1: .85rem; --t-0: 1.0625rem; --t-1: 1.33rem; --t-2: 1.66rem; --t-3: 2.07rem;
+  --t-4: clamp(2.2rem, 1.6rem + 2.6vw, 3.2rem);
+  --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem; --e-6: 2rem; --e-7: 3rem;
+  --r-1: 4px; --r-2: 8px; --r-3: 14px;
+  --barra: 56px;
+  --dock: 64px;
+  --medida: 68ch;
+  --margen: 16px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --fondo: #1b1e22; --superficie: #23272c; --superficie-2: #2d3238; --tinta: #e9ecf0; --tinta-2: #c5cbd3; --tenue: #9aa3ad; --linea: #3a4048;
+    --asfalto: #121417; --asfalto-tinta: #e9ecf0;
+    --azul: #7fa3ec; --azul-suave: #22304a; --sobre-azul: #121417;
+    --libre: #5ccf98; --libre-suave: #17301f; --ocupado: #ff8a80; --ocupado-suave: #3a1d1b; --aviso: #f2c230; --aviso-suave: #352b10;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --fondo: #1b1e22; --superficie: #23272c; --superficie-2: #2d3238; --tinta: #e9ecf0; --tinta-2: #c5cbd3; --tenue: #9aa3ad; --linea: #3a4048;
+  --asfalto: #121417; --asfalto-tinta: #e9ecf0;
+  --azul: #7fa3ec; --azul-suave: #22304a; --sobre-azul: #121417;
+  --libre: #5ccf98; --libre-suave: #17301f; --ocupado: #ff8a80; --ocupado-suave: #3a1d1b; --aviso: #f2c230; --aviso-suave: #352b10;
+  color-scheme: dark;
+}

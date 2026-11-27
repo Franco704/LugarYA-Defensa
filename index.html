@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LugarYa Defensa</title>
+  <meta name="description" content="Soporte para la defensa del TFI de Economía (UTN-FRT, comisión 3K3): LugarYa explicado valor por valor, VAN y TIR, simulador de preguntas con respuesta modelo y modo presentación con las diapositivas, la planilla y el informe." />
+  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1b1e22" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232e56a6'/%3E%3Cpath d='M11 25V7h6.5a5.5 5.5 0 010 11H11' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M5 29h22' stroke='%23f2c230' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/armazon.css" />
+  <link rel="stylesheet" href="styles/estudio.css" />
+  <link rel="stylesheet" href="styles/defensa.css" />
+  <link rel="stylesheet" href="styles/archivos.css" />
+  <script>
+    // Tema guardado antes de pintar, para evitar el parpadeo
+    try { const t = localStorage.getItem('ly-tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#/" aria-label="LugarYa Defensa, inicio">
+      <svg class="marca-signo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" /><path d="M11 25V7h6.5a5.5 5.5 0 010 11H11" /><path class="marca-linea" d="M5 29h22" /></svg>
+      <span>LugarYa <b>Defensa</b></span>
+    </a>
+    <nav class="navegacion" id="navegacion" aria-label="Secciones"></nav>
+    <span class="cuenta-regresiva" id="cuentaRegresiva"></span>
+    <button class="boton-icono" id="botonTema" type="button" aria-label="Cambiar entre tema claro y oscuro"></button>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <noscript><p>Este sitio necesita JavaScript para las preguntas, la planilla y el modo presentación.</p></noscript>
+  </main>
+</body>
+</html>

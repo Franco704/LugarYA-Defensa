@@ -1,0 +1,6 @@
+{
+  "name": "lugarya-defensa",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/contenido.test.js", "extraer": "python3 herramientas/extraer.py" }
+}
