@@ -22,6 +22,27 @@
     try { const t = localStorage.getItem('ly-tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
   <script type="module" src="src/main.js"></script>
+  <!-- GoatCounter: una visita por ruta (#/...) y pestaña, sin contar recargas; un evento "usuario-nuevo" por dispositivo y guía. -->
+  <script>
+    window.goatcounter = { no_onload: true };
+    window.gcContar = function () {
+      var gc = window.goatcounter;
+      if (!gc.count) return;
+      var ruta = location.pathname + (location.hash === '#/' ? '' : location.hash);
+      try {
+        if (sessionStorage.getItem('gc-ultima') === ruta) return; // F5, autoactualización o redirección a #/: no es visita nueva
+        sessionStorage.setItem('gc-ultima', ruta);
+        var clave = 'gc-dispositivo:' + location.pathname;
+        if (!localStorage.getItem(clave)) {
+          gc.count({ path: 'usuario-nuevo' + location.pathname, title: 'Usuario nuevo', event: true });
+          localStorage.setItem(clave, '1');
+        }
+      } catch (e) {}
+      gc.count({ path: ruta });
+    };
+    addEventListener('hashchange', window.gcContar);
+  </script>
+  <script data-goatcounter="https://7null8.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="gcContar()"></script>
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
